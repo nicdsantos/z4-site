@@ -69,7 +69,7 @@ section{position:relative;padding:var(--secao) var(--lado);overflow-x:clip}
 .capa h1 span.linha{display:block}
 .capa .botao{width:100%}
 .capa .nota{text-align:center}
-.heroi{position:relative;width:122%;max-width:none;margin:22px 0 -18% -11%;
+.heroi{position:relative;width:138%;height:auto;aspect-ratio:752/721;max-width:none;margin:22px 0 -18% -19%;
   -webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
 
 /* monumento + anúncio */
@@ -216,8 +216,7 @@ footer a{font-weight:800;color:var(--branco);min-height:48px;display:inline-flex
   .capa .texto{width:52%;gap:28px}
   .capa .botao{width:auto;align-self:flex-start}
   .capa .nota{text-align:left}
-  .heroi{position:absolute;right:-8vw;bottom:-7vh;width:min(50vw,96vh);margin:0;
-    -webkit-mask:linear-gradient(#000 80%,transparent),linear-gradient(90deg,transparent,#000 9%);-webkit-mask-composite:source-in;mask:linear-gradient(#000 80%,transparent),linear-gradient(90deg,transparent,#000 9%);mask-composite:intersect}
+  .heroi{position:absolute;right:-15vw;bottom:-2vh;width:min(60vw,118vh);margin:0}
   .estrutura .grade{grid-template-columns:1fr 1.05fr}
   .monumento .celular{margin-top:-10vw}
   .monumento .celular{width:320px}
