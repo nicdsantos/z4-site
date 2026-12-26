@@ -69,8 +69,12 @@ section{position:relative;padding:var(--secao) var(--lado);overflow-x:clip}
 .capa h1 span.linha{display:block}
 .capa .botao{width:100%}
 .capa .nota{text-align:center}
-.heroi{position:relative;width:138%;height:auto;aspect-ratio:752/721;max-width:none;margin:22px 0 -18% -19%;
-  -webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
+.vidro{position:relative;flex:none;width:100%;max-width:440px;aspect-ratio:1.12;margin:0 auto 24px;display:grid;place-items:center}
+.vidro::before{content:"";position:absolute;inset:-4%;background:radial-gradient(closest-side,rgba(138,61,255,.34),rgba(90,22,216,.12) 62%,transparent)}
+.vidro img{position:relative;width:72%;height:auto;transition:opacity .5s}
+.vidro canvas{position:absolute;left:-15%;top:-15%;width:130%;height:130%;opacity:0;transition:opacity .9s;pointer-events:none}
+.vidro.pronto canvas{opacity:1}
+.vidro.pronto img{opacity:0}
 
 /* monumento + anúncio */
 .monumento{text-align:center;overflow:clip}
@@ -216,7 +220,7 @@ footer a{font-weight:800;color:var(--branco);min-height:48px;display:inline-flex
   .capa .texto{width:52%;gap:28px}
   .capa .botao{width:auto;align-self:flex-start}
   .capa .nota{text-align:left}
-  .heroi{position:absolute;right:-15vw;bottom:-2vh;width:min(60vw,118vh);margin:0}
+  .vidro{position:absolute;right:3.5vw;top:50%;width:min(41vw,86vh);max-width:none;margin:0;transform:translateY(-50%)}
   .estrutura .grade{grid-template-columns:1fr 1.05fr}
   .monumento .celular{margin-top:-10vw}
   .monumento .celular{width:320px}
@@ -224,3 +228,5 @@ footer a{font-weight:800;color:var(--branco);min-height:48px;display:inline-flex
 
 .curva .area{display:none}
 footer .nota{color:var(--texto2)}
+
+@media (min-width:900px) and (max-width:1180px){.vidro{width:35vw;right:2.5vw}}
