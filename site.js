@@ -61,11 +61,13 @@
   }
 
   // a luz do fundo muda conforme a seção; o cabeçalho ganha o botão depois da capa
-  var secoes = $('[data-luz]'), topo = document.querySelector('.topo'), cena = -1;
+  var secoes = $('[data-luz]'), topo = document.querySelector('.topo'), branca = document.querySelector('.frase'), cena = -1;
   function aoRolar() {
     var meio = innerHeight * 0.5, n = 0;
     secoes.forEach(function (s) { if (s.getBoundingClientRect().top < meio) n = +s.dataset.luz; });
     if (n !== cena) { cena = n; if (window.irPara) irPara(n); }
+    topo.classList.toggle('fundo', scrollY > 24);
+    if (branca) { var r = branca.getBoundingClientRect(); topo.classList.toggle('claro', r.top < 115 && r.bottom > 0); topo.classList.toggle('logo-escura', r.top < 58 && r.bottom > 58); }
     topo.classList.toggle('rolou', scrollY > innerHeight * 0.6);
   }
   addEventListener('scroll', aoRolar, { passive: true }); aoRolar();
@@ -80,6 +82,17 @@
         el.style.setProperty('--ry', (x * 14).toFixed(2) + 'deg');
       });
     }, { passive: true });
+  }
+
+  // vídeo da moldura de câmera: só carrega e toca quando a seção está perto da tela
+  var filme = document.querySelector('.camera video');
+  if (filme) {
+    filme.muted = true;
+    if (reduzido || !('IntersectionObserver' in window)) filme.controls = true;
+    else new IntersectionObserver(function (e) {
+      if (e[e.length - 1].isIntersecting) { var p = filme.play(); if (p) p.catch(function () {}); }
+      else filme.pause();
+    }, { rootMargin: '200px 0px' }).observe(filme);
   }
 
   // cronômetro da moldura de câmera
