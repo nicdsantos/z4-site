@@ -14,11 +14,12 @@
   var Z = forma('.z'), QUATRO = forma('.quatro'), NOME = forma('.assessoria');
   caixa.appendChild(tela); caixa.style.animation = 'none';
 
+  var molde = document.createElement('canvas'), mc = molde.getContext('2d');
   var RITMO = 1.08, SAI = 2.95, DURA = 0.55, ESPERA = 1.5; // segundos
   var W, H, d, s, t = 0, antes = 0, inicio = 0, espera = 0, fim = false, fonte = 'Anton, Impact, "Arial Narrow", sans-serif';
   function medir() {
     W = innerWidth; H = innerHeight; d = Math.min(devicePixelRatio || 1, 2);
-    tela.width = W * d; tela.height = H * d; s = Math.min(W * 0.7, H * 0.72, 620) / 590;
+    tela.width = molde.width = W * d; tela.height = molde.height = H * d; s = Math.min(W * 0.7, H * 0.72, 620) / 590;
   }
   medir(); addEventListener('resize', medir);
 
@@ -37,13 +38,21 @@
     if (p < 1) cores.forEach(function (cor, i) { area(borda(p) + W * 0.34 * (cores.length - i) / cores.length); c.fillStyle = cor; c.fill(); });
     c.save(); if (p < 1) { area(borda(p)); c.clip(); } cena(); c.restore();
   }
-  function roxo() {
-    var g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#8a3dff'); g.addColorStop(1, '#4a0fc0');
-    c.fillStyle = g; c.fillRect(0, 0, W, H);
+  // o mesmo degradê vivo do site: as luzes dão a volta na tela e param onde a página começa
+  var luz = null;
+  function iluminar() {
+    var falta = 1 - parte(0, 2.75), g = -3.6 * Math.pow(falta, 1.5), v = parte(1.9, 2.75), r = 0.52 + 0.48 * v * v * (3 - 2 * v), a = r * Math.cos(g), b = r * Math.sin(g);
+    luz = window.fundoZ4 ? window.fundoZ4(0.5 + 0.45 * a + 0.44 * b, 0.5 + 0.45 * b - 0.44 * a,
+      0.5 - 0.45 * a - 0.48 * b, 0.5 - 0.45 * b + 0.48 * a, -34 * falta * falta) : null;
+  }
+  function vivo(x) {
+    if (luz) { x.drawImage(luz, 0, 0, W, luz.offsetHeight || H); return; }
+    var g = x.createLinearGradient(0, H, W, 0); g.addColorStop(0, '#4a20e0'); g.addColorStop(0.45, '#07011a'); g.addColorStop(1, '#7a30f8');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
   }
 
   // frase ocupando a tela; cada palavra sobe de trás de uma linha
-  function frase(a, b, cor, ini) {
+  function frase(c, a, b, cor, ini) {
     var linhas = W > H * 1.1 ? [a + ' ' + b] : [a, b], maior = 0;
     c.font = '400 100px ' + fonte; c.textBaseline = 'alphabetic'; c.textAlign = 'center';
     linhas.forEach(function (l) { maior = Math.max(maior, c.measureText(l).width); });
@@ -80,23 +89,29 @@
   function desenhar() {
     c.setTransform(d, 0, 0, d, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
     c.clearRect(0, 0, W, H);
-    if (t < 1) { roxo(); frase('MAIS', 'PEDIDOS', '#fbffff', 0.02); }
-    if (t < 1.65) corte(parte(0.58, 0.98), ['#2a1566', '#b488ff'], function () {
-      c.fillStyle = '#fbffff'; c.fillRect(0, 0, W, H); frase('MAIS', 'LUCRO', '#5a16d8', 0.72);
+    iluminar();
+    if (t < 1) { vivo(c); frase(c, 'MAIS', 'PEDIDOS', '#fbffff', 0.02); }
+    if (t < 1.65) corte(parte(0.58, 0.98), ['#07011a', '#7a30f8'], function () {
+      c.fillStyle = '#fbffff'; c.fillRect(0, 0, W, H);
+      // a frase é uma janela para o degradê
+      mc.setTransform(d, 0, 0, d, 0, 0); mc.globalCompositeOperation = 'source-over'; mc.clearRect(0, 0, W, H);
+      frase(mc, 'MAIS', 'LUCRO', '#000', 0.72);
+      mc.globalCompositeOperation = 'source-in'; vivo(mc);
+      c.drawImage(molde, 0, 0, W, H);
     });
-    if (t < 2.45) corte(parte(1.2, 1.6), ['#b488ff', '#8a3dff'], function () {
-      c.fillStyle = '#07011a'; c.fillRect(0, 0, W, H); logo(camera(), false);
+    if (t < 2.45) corte(parte(1.2, 1.6), ['#7a30f8', '#43129f'], function () {
+      vivo(c); c.fillStyle = 'rgba(7,1,26,.35)'; c.fillRect(0, 0, W, H); logo(camera(), false);
     });
-    corte(parte(1.95, 2.4), ['#2a1566', '#fbffff'], function () {
-      roxo();
+    corte(parte(1.95, 2.4), ['#43129f', '#fbffff'], function () {
+      vivo(c);
       // a própria logo, gigante, em tom sobre tom
       c.save(); c.translate(W * (0.5 + 0.03 * (t - 2)), H / 2); var g = Math.max(W / 590, H / 360) * 1.35; c.scale(g, g); c.translate(-295, -183);
-      c.fillStyle = 'rgba(42,21,102,.22)'; c.fill(Z.d, 'evenodd'); c.fill(QUATRO.d, 'evenodd'); c.restore();
+      c.fillStyle = 'rgba(7,1,26,.26)'; c.fill(Z.d, 'evenodd'); c.fill(QUATRO.d, 'evenodd'); c.restore();
       logo(camera(), true);
     });
     if (inicio) { // último corte: abre para o site
       var p = lim((t - inicio) / DURA), x = borda(p);
-      area(x + W * 0.34); c.fillStyle = '#fbffff'; c.fill(); area(x + W * 0.17); c.fillStyle = '#2a1566'; c.fill();
+      area(x + W * 0.34); c.fillStyle = '#fbffff'; c.fill(); area(x + W * 0.17); c.fillStyle = '#43129f'; c.fill();
       c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000'; area(x); c.fill(); c.globalCompositeOperation = 'source-over';
       if (p > 0.3) abrir();
     }

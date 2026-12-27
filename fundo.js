@@ -85,6 +85,14 @@
     gl.uniform1f(u.T, parado ? 12 : ms / 1000 + 12);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
+  // a abertura usa este mesmo fundo: desenha um quadro com a luz pedida e devolve a tela
+  window.fundoZ4 = function (ax, ay, bx, by, adianta) {
+    gl.uniform2f(u.R, canvas.width, canvas.height);
+    gl.uniform2f(u.A, ax, ay); gl.uniform2f(u.B, bx, by); gl.uniform1f(u.V, 0);
+    gl.uniform1f(u.T, antes / 1000 + 12 + adianta);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    return canvas;
+  };
   addEventListener('resize', tamanho); tamanho();
   if (!parado) requestAnimationFrame(function laco(ms) {
     desenhar(ms); requestAnimationFrame(laco); // o navegador pausa sozinho em aba oculta
