@@ -230,3 +230,6 @@ footer a{font-weight:800;color:var(--branco);min-height:48px;display:inline-flex
 footer .nota{color:var(--texto2)}
 
 @media (min-width:900px) and (max-width:1180px){.vidro{width:35vw;right:2.5vw}}
+/* celular: sem a logo 3D */
+@media (max-width:899.98px),(pointer:coarse) and (max-height:500px){.vidro{display:none}}
+@media (max-width:899.98px){.capa{justify-content:center;padding-bottom:72px}}

@@ -8,6 +8,14 @@
 
   var el = document.getElementById('vidro');
   if (!el) return;
+  // só na versão de computador: no celular a logo 3D não existe nem é carregada
+  var celular = matchMedia('(max-width: 899.98px), (pointer: coarse) and (max-height: 500px)');
+  if (celular.matches) {
+    celular.addEventListener('change', function (e) { if (!e.matches && !el.classList.contains('pronto')) iniciar(); }, { once: true });
+    return;
+  }
+  iniciar();
+  function iniciar() {
   var img = el.querySelector('img'), cv = document.createElement('canvas');
   var gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false });
   if (!gl) return;
@@ -278,4 +286,5 @@ void main(){
   cv.addEventListener('webglcontextlost', function () { pronto = false; el.classList.remove('pronto'); });
 
   fetch(img.src).then(function (r) { return r.text(); }).then(preparar).catch(function (e) { console.warn('vidro:', e.message); });
+  }
 })();
