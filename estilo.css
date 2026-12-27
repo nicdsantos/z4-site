@@ -217,7 +217,6 @@ footer a{font-weight:800;color:var(--branco);min-height:48px;display:inline-flex
   .capa{justify-content:center;padding:110px var(--lado) 60px;height:100svh;min-height:640px}
   .estrutura .grade{margin-top:52px}
   .palco{height:400px}
-  .final{padding-block:140px 116px}
   .capa .largura{display:flex;align-items:center}
   .capa .texto{width:52%;gap:28px}
   .capa .botao{width:auto;align-self:flex-start}
@@ -234,7 +233,7 @@ footer .nota{color:var(--texto2)}
 @media (min-width:900px) and (max-width:1180px){.vidro{width:35vw;right:2.5vw}}
 /* celular: sem a logo 3D */
 @media (max-width:899.98px),(pointer:coarse) and (max-height:500px){.vidro{display:none}}
-@media (max-width:899.98px){.capa{justify-content:center;padding-bottom:72px}.final{padding-block:96px 80px}}
+@media (max-width:899.98px){.capa{justify-content:center;padding-bottom:72px}}
 /* rodapé: páginas legais */
 .legais{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px}
 footer .legais a{font-weight:500;font-size:14px;color:var(--texto2);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(180,136,255,.5)}
@@ -244,15 +243,15 @@ footer .legais a:hover{color:var(--branco)}
   .topo::before{content:"";position:absolute;inset:0 0 16px;z-index:-1;background:rgba(7,1,26,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(180,136,255,.18);opacity:0;transition:opacity .3s}
   .topo.fundo::before{opacity:1}
 }
-/* "Restaurante bom não pode parecer genérico": faixa branca, separada do fundo dinâmico.
-   O mesmo espaço em cima e embaixo da frase, e até o título da seção seguinte */
-.frase{--faixa:84px;background:#fff;padding-block:var(--faixa)}
-.frase h2{color:#0d0221;text-shadow:none}
-.frase h2 .lilas,.frase h2 .lilas .palavra{color:#6d28d9;text-shadow:none}
-.frase .apoio{color:#3d3357}
+/* "Restaurante bom não pode parecer genérico" e "Mais pedidos, mais lucro.": faixas brancas, separadas do fundo dinâmico.
+   O mesmo espaço em cima e embaixo do texto e, na primeira, até o título da seção seguinte */
+.frase,.final{--faixa:84px;background:#fff;padding-block:var(--faixa)}
+.frase h2,.final h2{color:#0d0221;text-shadow:none}
+.frase h2 .lilas,.frase h2 .lilas .palavra,.final h2 .lilas,.final h2 .lilas .palavra{color:#6d28d9;text-shadow:none}
+.frase .apoio,.final .apoio{color:#3d3357}
 .estrutura{padding-top:84px}
 @media (min-width:900px){
-  .frase{--faixa:clamp(110px,13vh,160px)}
+  .frase,.final{--faixa:clamp(110px,13vh,160px)}
   .estrutura{padding-top:clamp(110px,13vh,160px)}
   /* cabeçalho sobre a faixa branca: sem escurecido e com a logo escura */
   .topo .marca img{transition:filter .25s}

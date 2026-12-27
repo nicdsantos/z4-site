@@ -61,13 +61,15 @@
   }
 
   // a luz do fundo muda conforme a seção; o cabeçalho ganha o botão depois da capa
-  var secoes = $('[data-luz]'), topo = document.querySelector('.topo'), branca = document.querySelector('.frase'), cena = -1;
+  var secoes = $('[data-luz]'), topo = document.querySelector('.topo'), brancas = $('.frase, .final'), cena = -1;
   function aoRolar() {
     var meio = innerHeight * 0.5, n = 0;
     secoes.forEach(function (s) { if (s.getBoundingClientRect().top < meio) n = +s.dataset.luz; });
     if (n !== cena) { cena = n; if (window.irPara) irPara(n); }
     topo.classList.toggle('fundo', scrollY > 24);
-    if (branca) { var r = branca.getBoundingClientRect(); topo.classList.toggle('claro', r.top < 115 && r.bottom > 0); topo.classList.toggle('logo-escura', r.top < 58 && r.bottom > 58); }
+    var caixas = brancas.map(function (b) { return b.getBoundingClientRect(); });
+    topo.classList.toggle('claro', caixas.some(function (r) { return r.top < 115 && r.bottom > 0; }));
+    topo.classList.toggle('logo-escura', caixas.some(function (r) { return r.top < 58 && r.bottom > 58; }));
     topo.classList.toggle('rolou', scrollY > innerHeight * 0.6);
   }
   addEventListener('scroll', aoRolar, { passive: true }); aoRolar();
