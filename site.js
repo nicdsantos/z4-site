@@ -71,16 +71,15 @@
     }, { passive: true });
   }
 
-  // vídeo da moldura de câmera: só carrega e toca quando a seção está perto da tela
-  var filme = document.querySelector('.camera video');
-  if (filme) {
+  // vídeos (celular do anúncio e moldura de câmera): só carregam e tocam perto da tela
+  $('.foto video, .camera video').forEach(function (filme) {
     filme.muted = true;
-    if (reduzido || !('IntersectionObserver' in window)) filme.controls = true;
-    else new IntersectionObserver(function (e) {
+    if (reduzido || !('IntersectionObserver' in window)) { filme.controls = !filme.closest('.foto'); return; }
+    new IntersectionObserver(function (e) {
       if (e[e.length - 1].isIntersecting) { var p = filme.play(); if (p) p.catch(function () {}); }
       else filme.pause();
     }, { rootMargin: '200px 0px' }).observe(filme);
-  }
+  });
 
   // cronômetro da moldura de câmera
   var rec = document.getElementById('tempo'), s = 0;

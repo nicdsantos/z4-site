@@ -95,16 +95,17 @@ section{position:relative;padding:var(--secao) var(--lado);overflow-x:clip}
 .perfil i{width:34px;height:34px;border-radius:50%;background:linear-gradient(140deg,var(--lilas),var(--profundo))}
 .perfil small{display:block;font-weight:500;color:var(--nota)}
 .foto{flex:1;min-height:0;border-radius:18px;background:radial-gradient(80% 60% at 50% 55%,#3a1a7c,#0d0624);display:grid;place-items:center;overflow:hidden}
-.foto img{width:112%;max-width:none}
+.foto video{display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 72%}
 .pedir{border-radius:12px;background:linear-gradient(90deg,var(--eletrico),var(--profundo));color:var(--branco);font-weight:800;font-size:14px;text-align:center;padding:13px}
 .marca-menu{color:var(--branco);font-weight:900;font-size:13px;text-align:center;letter-spacing:.12em}
 .abas{display:flex;gap:6px;font-size:11px;font-weight:800;color:var(--branco)}
 .abas span{padding:6px 10px;border-radius:20px;background:var(--ameixa)}
 .abas span:first-child{background:var(--eletrico)}
-.itens{list-style:none;display:flex;flex-direction:column;gap:9px}
-.itens li{display:flex;gap:11px;align-items:center;padding:10px;border-radius:16px;background:var(--ameixa);font-size:12px;font-weight:800;color:var(--branco);line-height:1.3}
-.itens li b{width:44px;height:44px;border-radius:12px;flex:none;background:url(assets/hamburguer.webp) center 62%/210% var(--uva)}
-.itens small{display:block;font-weight:500;color:var(--nota)}
+.itens{list-style:none;flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:9px}
+.itens li{display:flex;flex-direction:column;min-height:0;border-radius:14px;overflow:hidden;background:var(--ameixa);font-size:min(11px,2.85vw);font-weight:800;color:var(--branco);line-height:1.35}
+.itens img{display:block;width:100%;flex:1;min-height:0;object-fit:cover}
+.itens span{padding:7px 8px 8px;white-space:nowrap}
+.itens small{display:block;font-size:min(10px,2.6vw);font-weight:500;color:var(--nota)}
 
 /* frase sozinha */
 .frase{display:flex;align-items:center}
@@ -113,15 +114,12 @@ section{position:relative;padding:var(--secao) var(--lado);overflow-x:clip}
 .estrutura .grade{display:grid;gap:22px;margin-top:44px}
 .anel-placa{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:38px 24px;font-weight:800;color:var(--branco)}
 .anel{--p:100;position:relative;width:250px;aspect-ratio:1;display:grid;place-items:center}
-.anel::before{content:"";position:absolute;inset:0;border-radius:50%;
-  background:repeating-conic-gradient(rgba(230,212,255,.55) 0 .7deg,transparent .7deg 6deg);
-  -webkit-mask:radial-gradient(farthest-side,transparent 89%,#000 90%);mask:radial-gradient(farthest-side,transparent 89%,#000 90%)}
 .anel::after{content:"";position:absolute;inset:22px;border-radius:50%;
   background:conic-gradient(var(--nevoa),var(--eletrico) calc(var(--p)*.5%),var(--profundo) calc(var(--p)*1%),rgba(42,21,102,.6) 0);
   -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));mask:radial-gradient(farthest-side,transparent calc(100% - 9px),#000 calc(100% - 8px))}
 .numero{font-size:72px;font-weight:900;line-height:1;letter-spacing:-.04em;text-shadow:0 0 34px rgba(155,92,255,.8);font-variant-numeric:tabular-nums}
 .numero sup{font-size:.42em}
-.anel-placa .lilas{font-size:26px;font-weight:900}
+.anel-placa .lilas{font-size:clamp(15px,4.7vw,26px);font-weight:900;white-space:nowrap}
 .lista{list-style:none;display:flex;flex-direction:column;gap:18px}
 .lista li{display:flex;align-items:center;gap:18px;padding:14px 18px 14px 14px;border-radius:22px;color:var(--branco);font-weight:800;line-height:1.35}
 .icone{width:56px;height:56px;flex:none;border-radius:16px;display:grid;place-items:center;
@@ -255,4 +253,4 @@ footer .legais a:hover{color:var(--branco)}
   .topo.claro::before{opacity:0}
   .topo.logo-escura .marca img{filter:brightness(0)}
 }
-@media (max-width:899.98px){.duo .celular{aspect-ratio:9/14.6}}
+@media (max-width:899.98px){.duo .celular{aspect-ratio:9/16.8}}
