@@ -1,22 +1,7 @@
 /* Movimento da página. Sem este arquivo, todo o conteúdo continua visível. */
 (function () {
   var reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var raiz = document.documentElement;
   var $ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-
-  // abertura: sai sozinha; qualquer toque ou rolagem pula
-  var abertura = document.getElementById('abertura');
-  function fimAbertura() { raiz.classList.add('aberto'); }
-  if (abertura) {
-    if (reduzido || scrollY > 40) abertura.remove();
-    else {
-      setTimeout(fimAbertura, 1250);
-      ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(function (e) {
-        addEventListener(e, fimAbertura, { once: true, passive: true });
-      });
-      setTimeout(function () { abertura.remove(); }, 2300);
-    }
-  }
 
   // títulos palavra por palavra
   if (!reduzido) $('[data-palavras]').forEach(function (el) {

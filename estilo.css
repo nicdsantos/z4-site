@@ -176,15 +176,12 @@ footer{padding:36px var(--lado) 52px;display:flex;flex-direction:column;align-it
 footer img{width:min(340px,78vw);height:auto;margin-block:14px}
 footer a{font-weight:800;color:var(--branco);min-height:48px;display:inline-flex;align-items:center}
 
-/* abertura */
+/* abertura (desenhada em abertura.js; se ele falhar, some sozinha) */
 #abertura{display:none}
-.js #abertura{display:grid;place-items:center;position:fixed;inset:0;z-index:50;background:var(--noite);transition:opacity .5s,visibility .5s;animation:some .5s 2.6s forwards}
-#abertura svg{width:min(240px,52vw);filter:drop-shadow(0 0 22px rgba(155,92,255,.6))}
-#abertura path{fill:transparent;stroke:var(--branco);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;animation:desenha .75s var(--suave) forwards,preenche .4s .65s forwards}
-#abertura .assessoria{animation-delay:.3s,.75s}
-.aberto #abertura{opacity:0;visibility:hidden;pointer-events:none}
-@keyframes desenha{to{stroke-dashoffset:0}}
-@keyframes preenche{to{fill:var(--branco)}}
+.js #abertura{display:block;position:fixed;inset:0;z-index:50;background:linear-gradient(135deg,#8a3dff,#4a0fc0);animation:some .5s 4s forwards}
+.js #abertura.viva{background:none}
+#abertura svg{display:none}
+#abertura canvas{display:block;width:100%;height:100%}
 @keyframes some{to{opacity:0;visibility:hidden}}
 
 /* movimento (só com JavaScript) */
